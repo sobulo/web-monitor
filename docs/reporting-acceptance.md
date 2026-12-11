@@ -44,8 +44,8 @@ All observations are at **12:00 UTC in September 2026**.
 | 15 | no_change | no_change | 2 |
 | 16 | changed | error | 2 |
 | 17 | no_change | error | 2 |
-| 18 | changed | — | 1 |
-| 19 | error | — | 1 |
+| 18 | changed | None | 1 |
+| 19 | error | None | 1 |
 
 | Site | initial | no_change | changed | error | Total | Successful |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -67,10 +67,10 @@ are September 18. B's latest Crawl is September 17 and latest success September
 - Follow **View the full monitoring report** to the published Notebook:
   [Monitoring Overview](https://www.activityinfo.org/published/we71c43ac5956505640290ecb).
   It has one text component and four analyses:
-  1. An aggregate site/status table: two site rows, not ten raw Crawl rows.
-  2. Modified pages by site: A = 2, B = 0. This sums `changed_count`, not attempts.
-  3. Daily activity: six dates with counts **2, 2, 2, 2, 1, 1**.
-  4. Status pie: initial **20%**, no_change **30%**, changed **20%**, error **30%**.
+  1. An aggregate site/status table with two site rows, not ten raw Crawl rows.
+  2. Modified pages by site (A = 2, B = 0). This sums `changed_count`, not attempts.
+  3. Daily activity across six dates with counts **2, 2, 2, 2, 1, 1**.
+  4. Status pie showing initial **20%**, no_change **30%**, changed **20%**, error **30%**.
 - C and the four untouched seeds have no Crawls. They count in application site
   totals but do not create categories in Crawl-based native reports. Zero-valued
   cells/bars may be visually empty; this differs from missing nonzero results.
