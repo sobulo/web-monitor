@@ -73,7 +73,7 @@ Run bootstrap serially; this is not a concurrent schema migration system.
 Monitored Site stores configuration. Crawl references Monitored Site and optional
 current/previous Snapshots; its status vocabulary is `initial`, `no_change`,
 `changed`, and `error`. Snapshot references Monitored Site. Snapshot Item is a
-real child/subform: Snapshot's `items` field creates it, its schema identifies
+real child/subform. Snapshot's `items` field creates it, its schema identifies
 Snapshot as `parentFormId`, and child records carry `parentRecordId`.
 Crawl and Snapshot remain separate; unchanged crawls reference the existing
 distinct Snapshot. The Stage 3 service below owns the lifecycle.
@@ -124,7 +124,7 @@ text, URLs, headers, and configuration.
 
 The developer command is `python -m web_monitor.monitor <site-id>`. Attempts must
 run serially per site; concurrency control is not implemented. ActivityInfo
-writes remain non-atomic: storage failures propagate and must not be reported as
+writes remain non-atomic. Storage failures propagate and must not be reported as
 successful or as crawl failures. An interrupted write needs inspection before
 retrying, and unavailable storage cannot guarantee a Crawl record.
 
@@ -187,7 +187,7 @@ counts are summed as operational totals, not endpoint-state differences. A futur
 Flask chart renderer can reuse these metrics without a report provider.
 
 `ActivityInfoReportPublisher` owns a deterministic database-owned NOTEBOOK report
-with four native pivot analyses: Crawl counts by site/status (TABLE), summed
+with four native pivot analyses covering Crawl counts by site/status (TABLE), summed
 `changed_count` by site (BARCHART), daily Crawl counts (LINECHART), and overall
 status counts (PIECHART). The bar measures modified pages, distinct from status
 counts; repeated changes to a page count as repeated activity. Pie statuses use
@@ -206,7 +206,7 @@ The revised presentation uses two deterministic, database-owned reports. The
 existing Notebook remains the detailed report and is linked, never embedded.
 A separate SINGLE report contains one site/status Crawl-count bar chart for the
 `/reports` iframe. This split follows the user's manual ActivityInfo UI
-verification: Single reports expose an embeddable snippet; Notebooks expose a
+verification. Single reports expose an embeddable snippet; Notebooks expose a
 standalone page. The provider-independent metrics service remains unchanged.
 
 The published API returns report structure without an embed URL. The exact
@@ -244,7 +244,7 @@ and [LEFT](https://www.activityinfo.org/support/docs/formulas/left.html).
 
 ## Production runtime and scheduling (Stage 7)
 
-App Engine Standard runs Python 3.11/Gunicorn in the default service: F1,
+App Engine Standard runs Python 3.11/Gunicorn in the default service with F1,
 automatic scaling, minimum zero/maximum one instance. One Gunicorn worker with
 four threads keeps the public UI responsive during the daily crawl. The
 production ActivityInfo database is separate from local development; bootstrap
@@ -292,7 +292,7 @@ or an intervening newer state fail closed for inspection; retries do not silentl
 skip corrupt history or reinterpret a partially written Snapshot as a baseline.
 
 A process-wide lock serializes scheduled deliveries in the one worker. ActivityInfo
-has no transaction/conditional-create guarantee here: rare cross-instance or
+has no transaction/conditional-create guarantee here. Rare cross-instance or
 cross-version concurrency can still race, and manual writers must not overlap
 scheduled monitoring. Deterministic IDs are retry deduplication, not mathematically
 exactly-once execution or distributed locking. During deployments, stop old
@@ -307,7 +307,7 @@ and [Secret Manager version access](https://docs.cloud.google.com/secret-manager
 App Engine uses `europe-west`, while Scheduler names the same region
 `europe-west1`. The job-name header accepts the configured short name or its full
 resource name; both normalize to the configured project/location/job identity.
-Scheduled infrastructure failures return HTTP 500: App Engine targets treat 503
+Scheduled infrastructure failures return HTTP 500. App Engine targets treat 503
 as a system failure and retry it outside the job's configured retry count.
 
 Production App Engine manual-run deliveries supplied the configured short job
