@@ -1,9 +1,10 @@
 # Web Monitor
 
-A modern Python implementation inspired by the 2004 monitoring system.
-Includes a Flask web interface, local monitoring engine, and ActivityInfo history.
+A modern Python implementation inspired by the monitoring system I developed for my 2004 master's thesis at the University of Illinois Urbana-Champaign.
 
-**Live application:** https://web-monitor-510601.ew.r.appspot.com/
+The application combines a Flask web interface, a website monitoring engine, historical state and change analysis, ActivityInfo persistence and reporting, and automated monitoring on Google Cloud.
+
+**[Live application](https://web-monitor-510601.ew.r.appspot.com/)**
 
 ## Run locally
 
@@ -29,16 +30,26 @@ gcloud config get-value project
 gcloud app deploy app.yaml
 ```
 
-The production app runs on App Engine Standard; Cloud Scheduler invokes the daily monitoring endpoint.
+The production app runs on App Engine Standard, with Cloud Scheduler invoking the daily monitoring endpoint.
+
+## Development and verification
+
+The project was developed incrementally, with verification checkpoints covering the monitoring engine, persistence, historical queries, web interface, reporting and production deployment.
+
+The offline test suite contained 269 passing tests at the production deployment acceptance gate. Additional verification included live ActivityInfo integration, known-value reporting checks and scheduled production execution.
+
+The development process was also an exercise in AI-assisted software engineering, combining rapid implementation with technical review, automated testing, verification of generated output and explicit acceptance criteria.
 
 ## Documentation
 
-See [Architecture](docs/architecture.md) for the system design and integration boundaries. The repository also retains the staged execution record and condensed technical discussion notes under `docs/`.
+- [Architecture](docs/architecture.md) – System design, technical decisions and integration boundaries.
+- [Staged execution](docs/staged-execution.md) – Implementation stages and verification checkpoints.
+- [Reporting acceptance](docs/reporting-acceptance.md) – Reporting validation using controlled test data.
+- [Prerequisites](docs/prerequisite.md) – Configuration and deployment requirements.
+- [Technical discussions](docs/discussions/) – Condensed records of design discussions, decisions and technical reviews.
 
 ## Notes
 
-- This project was inspired by my 2004 Perl web-monitor thesis implementation, preserved in this [historical repository](https://github.com/sobulo/sobulo-web-monitor-2004).
-- Both repositories are collaborative technical endeavors between Segun Sobulo, ChatGPT, and Codex.
-- The modern rebuild came together over a weekend, with plenty of TV breaks and broader conversations about my Fall 2027 goals mixed in; I was impressed by what the assistants produced.
-- We regularly had to reel one another back from useful tangents. The verbose conversations were distilled into technical discussion documents; the archive does not include Codex prompts. See [`docs/discussions/`](docs/discussions/).
-- Special nod to [Google Cloud technical documentation](https://cloud.google.com/docs) and the [ActivityInfo API documentation](https://www.activityinfo.org/support/docs/api/), both of which were useful throughout the deployment and integration work. See [Architecture](docs/architecture.md) for how those systems fit into the project.
+- The original 2004 Perl monitoring implementation is preserved in this [historical repository](https://github.com/sobulo/sobulo-web-monitor-2004).
+- Both repositories are collaborative technical endeavors between Segun Sobulo, ChatGPT and Codex. My involvement included directing the development process, evaluating technical decisions, reviewing generated output and verifying implementation behavior.
+- Technology selection, integration and deployment decisions were informed by the capabilities and recommended practices documented in the [Google Cloud technical documentation](https://cloud.google.com/docs) and the [ActivityInfo API documentation](https://www.activityinfo.org/support/docs/api/).
