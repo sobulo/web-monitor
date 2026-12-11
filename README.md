@@ -42,11 +42,11 @@ The development process was also an exercise in AI-assisted software engineering
 
 ## Documentation
 
-- [Architecture](docs/architecture.md) – System design, technical decisions and integration boundaries.
-- [Staged execution](docs/staged-execution.md) – Implementation stages and verification checkpoints.
-- [Reporting acceptance](docs/reporting-acceptance.md) – Reporting validation using controlled test data.
-- [Prerequisites](docs/prerequisite.md) – Configuration and deployment requirements.
-- [Technical discussions](docs/discussions/) – Condensed records of design discussions, decisions and technical reviews.
+- [Architecture](docs/architecture.md) - System design, technical decisions and integration boundaries.
+- [Staged execution](docs/staged-execution.md) - Implementation stages and verification checkpoints.
+- [Reporting acceptance](docs/reporting-acceptance.md) - Reporting validation using controlled test data.
+- [Prerequisites](docs/prerequisite.md) - Configuration and deployment requirements.
+- [Technical discussions](docs/discussions/) - Condensed records of design discussions, decisions and technical reviews.
 
 ## Notes
 
